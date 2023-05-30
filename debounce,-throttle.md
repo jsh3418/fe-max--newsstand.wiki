@@ -19,6 +19,7 @@ Throttling도 debounce와 마찬가지로 굉장히 많은 이벤트를 발생�
 
 ## 디바운싱 예제
 1초라는 시간 안에 지속적으로 스크롤이 일어나면 setTimeout의 콜백이 호출되지 않고 계속 clear 된다.
+
 1초가 지날 동안 스크롤 이벤트가 없었다면 setTimeout의 콜백이 호출된다.
 ```js
 let debounce;
