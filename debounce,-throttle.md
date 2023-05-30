@@ -40,7 +40,7 @@ document.addEventListener('scroll', () => {
 ```js
 let throttle;
 
-$searchInput.addEventListener('scroll', () => {
+document.addEventListener('scroll', () => {
   if (!throttle) {
     throttle = setTimeout(() => {
       throttle = null;
