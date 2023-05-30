@@ -15,3 +15,37 @@
 **Throttling**은 목을 조르다의 의미를 가지고 있지만 컴퓨터 사이언스에서는 성능을 조절할 때 등의 의미로 사용된다.
 
 Throttling도 debounce와 마찬가지로 굉장히 많은 이벤트를 발생시키는 코드에서 사용된다. Throttling은 마지막에 한번이 아닌 주기적으로 이벤트가 발생해야 하는 경우 사용한다.
+
+
+## 디바운싱 예제
+1초라는 시간 안에 지속적으로 스크롤이 일어나면 setTimeout의 콜백이 호출되지 않고 계속 clear 된다.
+1초가 지날 동안 스크롤 이벤트가 없었다면 setTimeout의 콜백이 호출된다.
+```js
+let debounce;
+
+document.addEventListener('scroll', () => {
+  if (debounce) {
+    clearTimeout(debounce);
+  }
+
+  debounce = setTimeout(() => {
+    console.log('호출 완료!');
+  }, 1000);
+});
+
+```
+
+## 쓰로틀링 예제
+첫 스크롤 이벤트가 일어나고 1초 동안 같은 스크롤 이벤트는 무시하도록 구현한 코드이다.
+```js
+let throttle;
+
+$searchInput.addEventListener('scroll', () => {
+  if (!throttle) {
+    throttle = setTimeout(() => {
+      throttle = null;
+      console.log('호출 완료!');
+    }, 1000);
+  }
+});
+```
